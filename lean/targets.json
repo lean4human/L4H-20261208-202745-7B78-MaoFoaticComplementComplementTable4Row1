@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202745-7B78-MaoFoaticComplementComplementTable4Row1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and $\\pi\\in S_N$, acting on $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where $[P]$ is the integer indicator of $P$.\n\nLet $F$ be the Foata bijection. Start each cycle at its maximum, order the cycles by increasing maxima, and erase the parentheses to obtain the one-line word. The inverse $F^{-1}$ starts a new cycle at every left-to-right maximum. In one-line notation let $C$ replace each value $a$ by $N+1-a$. Put $\\tau=C\\circ F^{-1}\\circ C\\circ F$.\n\nFor the proposed telescoping function $f(\\pi)=\\operatorname{fix}_1(\\pi)$ and constant $c=0$, does the following identity hold for every $N\\ge 1$ and every $\\pi\\in S_N$?\n\n$$\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).$$",
+          "title": "Mao’s Foatic telescoping conjecture for complement–complement (Table 4, row 1)",
+          "value": "The formula expresses the endpoint fixed-point difference as a one-step change of the first-position fixed-point indicator. Summing it over any complement–complement orbit gives average difference zero."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 1$，且 $\\pi\\in S_N$ 是 $\\{1,\\ldots,N\\}$ 上的排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中 $[P]$ 为命题 $P$ 的整数指示值。\n\n令 $F$ 为 Foata 双射。将每个循环的最大元素放在首位，按各循环最大元素递增排序，再去掉括号得到单行词。逆映射 $F^{-1}$ 在每个从左到右的极大值处开始一个新循环。单行记法下，$C$ 将每个值 $a$ 替换为 $N+1-a$。令 $\\tau=C\\circ F^{-1}\\circ C\\circ F$。\n\n对猜想中的伸缩函数 $f(\\pi)=\\operatorname{fix}_1(\\pi)$ 和常数 $c=0$，下列恒等式是否对每个 $N\\ge 1$ 和每个 $\\pi\\in S_N$ 成立？\n\n$$\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).$$",
+          "title": "Mao 的补置–补置 Foatic 伸缩恒等式猜想（表 4 第 1 行）",
+          "value": "该等式把首末位置的不动点指示值之差写成首位指示值在一步作用前后的差。沿补置–补置的任一轨道求和，这一差值的轨道平均为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "§7, pp. 35–36, conjecture introduction and Table 4, row 1 and caption. Definitions 2.4 and 2.8–2.11, pp. 4–7. Lemma 4.1, Eq. (1), pp. 8–9.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao proposed the pointwise identity and reported exact checks at sizes 4, 5, 6 and 7. TrureTuring proved it for every positive size in MaoFoatic.table4_row1.",
+        "revision": "2f52f745165021a0fa3521a20509a3911294dac6",
+        "sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076"
+      },
+      "state": "preparing",
+      "target_digest": "ada7c14929b1a0c68cf0d015f68470a4749699d9e797d455237cf40a3d1d736b"
+    }
+  }
 }
