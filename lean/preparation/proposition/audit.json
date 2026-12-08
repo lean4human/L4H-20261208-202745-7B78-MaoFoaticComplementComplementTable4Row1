@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean n = 0 represents the singleton size N = 1.",
+      "clause": "positive-size",
+      "conclusion": "The conclusion is pointwise for each permutation at every permitted size.",
+      "definitions": "Lean Fin (n + 1) models [N] by i ↦ i.val + 1 with N = n + 1.",
+      "dependencies": "Mathlib Fin and Equiv.Perm encode the finite ordered domain and its permutations.",
+      "hypotheses": "Positivity is built into the type. No orbit or permutation restrictions occur.",
+      "nonvacuity": "Every domain has the identity permutation and all other permutations of that size.",
+      "quantifiers": "The identity is universal in the positive size N and in all permutations of [N].",
+      "scope_and_credit": "This is the full size and permutation scope of Peter Mao’s Table 4 row 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique cycle at size one supplies the one-letter word.",
+      "clause": "canonical-foata-word",
+      "conclusion": "Concatenation is the canonical Foata word of Definitions 2.4 and 2.9.",
+      "definitions": "The filter picks the unique maximum of each SameCycle class, the sort orders these maxima increasingly, and p.toList follows p from the indicated maximum. The fixed-point branch supplies singleton cycles.",
+      "dependencies": "Mathlib supplies SameCycle, toList and Finset.sort. The fixed Foata equivalence identifies the word and provides its inverse on permutations.",
+      "hypotheses": "The Lean finite order is carried to the paper order by adding one to labels.",
+      "nonvacuity": "Every permutation has one maximum per cycle, so its word contains each letter exactly once.",
+      "quantifiers": "The same Foata map is defined on every permutation of the positive size.",
+      "scope_and_credit": "This uses the canonical Foata convention adopted by Mao in Definitions 2.4 and 2.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin.rev fixes the sole label at N = 1.",
+      "clause": "value-complement",
+      "conclusion": "Mapping Fin.rev changes values at their existing positions.",
+      "definitions": "Fin.rev sends the zero-based value v to (N − 1) − v, which is the paper value complement after adding one.",
+      "dependencies": "Mathlib Fin.rev and Fin.revPerm implement value complement.",
+      "hypotheses": "The input word has distinct letters and Fin.rev is a permutation of those letters.",
+      "nonvacuity": "Complementing a Foata word always yields another one-line permutation.",
+      "quantifiers": "Value complement is defined for all labels of every admissible word.",
+      "scope_and_credit": "This is Peter Mao’s Definition 2.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one all four maps preserve the sole permutation.",
+      "clause": "complement-complement-action",
+      "conclusion": "The action applies F, C, the inverse of F and C in that order.",
+      "definitions": "The first complement is applied to the canonical word. The inverse Foata map cuts the word at left-to-right maxima. The outer trans postcomposes with Fin.revPerm.",
+      "dependencies": "The target uses Mathlib and Function.invFun. The independent proof verifies the transport to TrureTuring’s pinned complementComplement definition.",
+      "hypotheses": "For every input the complemented word has a unique preimage. The fixed Foata equivalence and its inverse laws establish existence and uniqueness.",
+      "nonvacuity": "The unique preimage makes Function.invFun agree with the record-cut inverse on all reached words.",
+      "quantifiers": "The action is defined on every permutation at every positive size.",
+      "scope_and_credit": "Definition 2.11 and Table 4 row 1 specify the complement–complement action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the two endpoint positions coincide and their indicators are one.",
+      "clause": "integer-fixed-point-indicators",
+      "conclusion": "Only a fixed point at the given position contributes one.",
+      "definitions": "The definition is the integer Iverson bracket. Lean positions 0 and Fin.last n represent paper labels 1 and N.",
+      "dependencies": "Decidable equality of Fin labels computes the bracket on any permutation.",
+      "hypotheses": "Both endpoints exist because N ≥ 1.",
+      "nonvacuity": "The formula defines the indicator at every label, with values zero and one according to whether the label is fixed.",
+      "quantifiers": "The indicator can be evaluated at any label and in particular at both endpoints for each permutation.",
+      "scope_and_credit": "Definition 2.8 gives the fixed-point indicators used by Peter Mao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 both differences are zero.",
+      "clause": "pointwise-identity",
+      "conclusion": "The signed telescoping identity has statistic fix₁ − fix_N and the specified function f = fix₁.",
+      "definitions": "The two terms on the right are the first-position indicator before and after the specified action.",
+      "dependencies": "The conclusion in wishpool_target_prop is propositionally proved by the independent adapter to MaoFoatic.table4_row1 at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "Table 4 row 1 fixes the mesicity constant c to zero.",
+      "nonvacuity": "Each side is an integer expression on all permutations and the equality asserts the required one-step change.",
+      "quantifiers": "This equality is required at every permutation in every positive size.",
+      "scope_and_credit": "Mao v1 proposes the pointwise identity and reports exact checks at N = 4, 5, 6, 7. TrureTuring provides the complete Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c88ba9b3baf50f3f6c62df43760953e3db2f4a5fa6fcb709bd4d5b09d166aa51",
+  "repository": "lean4human/L4H-20261208-202745-7B78-MaoFoaticComplementComplementTable4Row1",
+  "reviewer_operation": "site-review-UbcPpCNmjsoBvEMqja-T_cDLg8oE3bWwp1kU8qyQ0OQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and its Chinese translation give the same row 1 identity. The clause anchors cover positive size, arbitrary permutations, canonical cycles, the inverse and both complements, the integer indicators, and the signed equality with the specified function and zero constant. The paper reports sizes 4–7 as exact checks. Every positive size is in the target.",
+  "source_digest": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076",
+  "target_id": "proposition"
+}

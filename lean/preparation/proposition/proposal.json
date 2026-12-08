@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and $\\pi\\in S_N$, acting on $\\{1,\\ldots,N\\}$.",
+      "id": "positive-size",
+      "lean_fragment": "∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start each cycle at its maximum, order the cycles by increasing maxima, and erase the parentheses to obtain the one-line word.",
+      "id": "canonical-foata-word",
+      "lean_fragment": "maxima.flatMap fun x => if p x = x then [x] else p.toList x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In one-line notation let $C$ replace each value $a$ by $N+1-a$.",
+      "id": "value-complement",
+      "lean_fragment": "(foataWord p).map Fin.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\tau=C\\circ F^{-1}\\circ C\\circ F$.",
+      "id": "complement-complement-action",
+      "lean_fragment": "(Function.invFun foataWord complemented).trans Fin.revPerm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where $[P]$ is the integer indicator of $P$.",
+      "id": "integer-fixed-point-indicators",
+      "lean_fragment": "if p i = i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).$$",
+      "id": "pointwise-identity",
+      "lean_fragment": "MaoTable4Row1.fix p 0 - MaoTable4Row1.fix p (Fin.last n) =\n      MaoTable4Row1.fix p 0 - MaoTable4Row1.fix (MaoTable4Row1.complementComplement p) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f52f745165021a0fa3521a20509a3911294dac6",
+  "reading": {
+    "en": {
+      "contribution": "Table 4 row 1 proposes the first-position fixed-point indicator as the telescoping function. The registered identity covers all permutations of every positive size.",
+      "credit": "Peter Mao proposed this identity in Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 1. The fixed TrureTuring theorem MaoFoatic.table4_row1 supplies the formal solution.",
+      "motivation": "An explicit one-step difference identifies a concrete function whose differences cancel along each complement–complement orbit.",
+      "statement": "Let $N\\ge 1$ and $\\pi\\in S_N$, acting on $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where $[P]$ is the integer indicator of $P$.\n\nLet $F$ be the Foata bijection. Start each cycle at its maximum, order the cycles by increasing maxima, and erase the parentheses to obtain the one-line word. The inverse $F^{-1}$ starts a new cycle at every left-to-right maximum. In one-line notation let $C$ replace each value $a$ by $N+1-a$. Put $\\tau=C\\circ F^{-1}\\circ C\\circ F$.\n\nFor the proposed telescoping function $f(\\pi)=\\operatorname{fix}_1(\\pi)$ and constant $c=0$, does the following identity hold for every $N\\ge 1$ and every $\\pi\\in S_N$?\n\n$$\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).$$",
+      "title": "Mao’s Foatic telescoping conjecture for complement–complement (Table 4, row 1)"
+    },
+    "zh": {
+      "contribution": "表 4 第 1 行指定首位不动点指示值为伸缩函数。冻结命题要求恒等式对每个正整数规模下的所有排列成立。",
+      "credit": "Peter Mao 在《Foatic Homomesy》arXiv:2610.40882v1 第 7 节表 4 第 1 行提出该恒等式。固定版本中的 TrureTuring 定理 MaoFoatic.table4_row1 给出了形式化解答。",
+      "motivation": "若能把首末位置的不动点指示值之差写成一步作用前后的函数值差，沿补置–补置轨道求和便会逐项抵消。",
+      "statement": "设 $N\\ge 1$，且 $\\pi\\in S_N$ 是 $\\{1,\\ldots,N\\}$ 上的排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中 $[P]$ 为命题 $P$ 的整数指示值。\n\n令 $F$ 为 Foata 双射。将每个循环的最大元素放在首位，按各循环最大元素递增排序，再去掉括号得到单行词。逆映射 $F^{-1}$ 在每个从左到右的极大值处开始一个新循环。单行记法下，$C$ 将每个值 $a$ 替换为 $N+1-a$。令 $\\tau=C\\circ F^{-1}\\circ C\\circ F$。\n\n对猜想中的伸缩函数 $f(\\pi)=\\operatorname{fix}_1(\\pi)$ 和常数 $c=0$，下列恒等式是否对每个 $N\\ge 1$ 和每个 $\\pi\\in S_N$ 成立？\n\n$$\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).$$",
+      "title": "Mao 的补置–补置 Foatic 伸缩恒等式猜想（表 4 第 1 行）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202745-7B78-MaoFoaticComplementComplementTable4Row1",
+  "review_scope": {
+    "boundary_cases": "N = 1 is Lean n = 0. Both endpoint labels coincide and both differences are zero.",
+    "correspondence": {
+      "conclusion": "fix₁(π) − fix_N(π) = fix₁(π) − fix₁((C ∘ F⁻¹ ∘ C ∘ F)(π)).",
+      "correspondence": "N = n + 1 and each Fin label is lifted by one. The canonical word and both value complements agree with the paper. The unique Foata preimage realizes its record-cut inverse.",
+      "definitions": "Definitions 2.4 and 2.8–2.11 give the canonical cycles, local fixed-point indicators, Foata bijection, complement and composition order.",
+      "hypotheses": "Positive size and an arbitrary permutation of [N].",
+      "reviewer": "site-review-UbcPpCNmjsoBvEMqja-T_cDLg8oE3bWwp1kU8qyQ0OQ",
+      "scope": "The full pointwise identity of row 1, including the size-one case.",
+      "source_statement": "Foatic Homomesy v1, §7, Table 4 row 1 and its caption, pp. 35–36. Equation (1) gives the identity convention."
+    },
+    "dependencies": "The source target imports only Mathlib. The solution pairs the source definitions with the inverse laws and table4_row1 at the fixed TrureTuring commit.",
+    "domains": "Lean quantifies over ℕ and Equiv.Perm (Fin (n + 1)), covering each positive N and all permutations of [N].",
+    "nonvacuity": "Each size admits at least its identity permutation. The canonical Foata bijection guarantees a preimage for every complemented word.",
+    "preparer": "site-publication-2f52f745165021a0fa3521a20509a3911294dac6",
+    "reviewer": "site-review-UbcPpCNmjsoBvEMqja-T_cDLg8oE3bWwp1kU8qyQ0OQ",
+    "source_sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076",
+    "target_digest": "ada7c14929b1a0c68cf0d015f68470a4749699d9e797d455237cf40a3d1d736b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "§7, pp. 35–36, conjecture introduction and Table 4, row 1 and caption. Definitions 2.4 and 2.8–2.11, pp. 4–7. Lemma 4.1, Eq. (1), pp. 8–9.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposed the pointwise identity and reported exact checks at sizes 4, 5, 6 and 7. TrureTuring proved it for every positive size in MaoFoatic.table4_row1.",
+    "revision": "2f52f745165021a0fa3521a20509a3911294dac6",
+    "sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076"
+  },
+  "source_digest": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076",
+  "sources": {
+    "README.md": {
+      "sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\n/-- Start each cycle at its maximum, order the cycles by increasing maxima,\nand erase the parentheses. Fixed points contribute singleton cycles. -/\ndef MaoTable4Row1.foataWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  let maxima := (Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x).sort (· ≤ ·)\n  maxima.flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Complement the Foata word's values, invert the Foata map on that word,\nand complement the resulting permutation's values. -/\nnoncomputable def MaoTable4Row1.complementComplement {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  let complemented := (foataWord p).map Fin.rev\n  (Function.invFun foataWord complemented).trans Fin.revPerm\n\n/-- The integer indicator of a fixed point. -/\ndef MaoTable4Row1.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- Peter Mao, Foatic Homomesy, Table 4 row 1. Paper labels 1 and N\nare represented by 0 and Fin.last n, with N = n + 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoTable4Row1.fix p 0 - MaoTable4Row1.fix p (Fin.last n) =\n      MaoTable4Row1.fix p 0 - MaoTable4Row1.fix (MaoTable4Row1.complementComplement p) 0\n",
+    "state": "preparing",
+    "target_digest": "ada7c14929b1a0c68cf0d015f68470a4749699d9e797d455237cf40a3d1d736b"
+  },
+  "target_id": "proposition"
+}
