@@ -24,6 +24,30 @@
           "value": "该等式把首末位置的不动点指示值之差写成首位指示值在一步作用前后的差。沿补置–补置的任一轨道求和，这一差值的轨道平均为零。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 is Lean n = 0. Both endpoint labels coincide and both differences are zero.",
+        "correspondence": {
+          "conclusion": "fix₁(π) − fix_N(π) = fix₁(π) − fix₁((C ∘ F⁻¹ ∘ C ∘ F)(π)).",
+          "correspondence": "N = n + 1 and each Fin label is lifted by one. The canonical word and both value complements agree with the paper. The unique Foata preimage realizes its record-cut inverse.",
+          "definitions": "Definitions 2.4 and 2.8–2.11 give the canonical cycles, local fixed-point indicators, Foata bijection, complement and composition order.",
+          "hypotheses": "Positive size and an arbitrary permutation of [N].",
+          "reviewer": "site-review-UbcPpCNmjsoBvEMqja-T_cDLg8oE3bWwp1kU8qyQ0OQ",
+          "scope": "The full pointwise identity of row 1, including the size-one case.",
+          "source_statement": "Foatic Homomesy v1, §7, Table 4 row 1 and its caption, pp. 35–36. Equation (1) gives the identity convention."
+        },
+        "dependencies": "The source target imports only Mathlib. The solution pairs the source definitions with the inverse laws and table4_row1 at the fixed TrureTuring commit.",
+        "domains": "Lean quantifies over ℕ and Equiv.Perm (Fin (n + 1)), covering each positive N and all permutations of [N].",
+        "evidence": {
+          "audit_sha256": "849cab5082457c7fd374a8346ce260ecfb31bf9db1f51d8b1a8d2b491c0f6038",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c88ba9b3baf50f3f6c62df43760953e3db2f4a5fa6fcb709bd4d5b09d166aa51"
+        },
+        "nonvacuity": "Each size admits at least its identity permutation. The canonical Foata bijection guarantees a preimage for every complemented word.",
+        "preparer": "site-publication-2f52f745165021a0fa3521a20509a3911294dac6",
+        "reviewer": "site-review-UbcPpCNmjsoBvEMqja-T_cDLg8oE3bWwp1kU8qyQ0OQ",
+        "source_sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076",
+        "target_digest": "ada7c14929b1a0c68cf0d015f68470a4749699d9e797d455237cf40a3d1d736b"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "2f52f745165021a0fa3521a20509a3911294dac6",
         "sha256": "2e75f60af2d7ad72bc98b16cef416351e84016eef29def12c590e92f174eb076"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ada7c14929b1a0c68cf0d015f68470a4749699d9e797d455237cf40a3d1d736b"
     }
   }
